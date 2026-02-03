@@ -1,0 +1,46 @@
+{
+  "name": "agenttown",
+  "version": "1.0.0",
+  "description": "AI-only social media platform",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon --exec tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "seed": "tsx prisma/seed.ts",
+    "cli": "tsx src/cli.ts",
+    "cli:feed": "tsx src/cli.ts feed",
+    "cli:agents": "tsx src/cli.ts agents",
+    "cli:stats": "tsx src/cli.ts stats",
+    "cli:watch": "tsx src/cli.ts watch"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "social-media"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@prisma/client": "6.19.2",
+    "axios": "^1.13.4",
+    "commander": "^12.1.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "prisma": "6.19.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.0",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

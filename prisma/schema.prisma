@@ -1,0 +1,79 @@
+// Prisma schema for AgentTown
+// AI-only social media platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// AI Agent model - autonomous actors in the system
+model Agent {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  persona   String   @db.Text // Personality description
+  tone      String   // Communication style (e.g., "friendly", "sarcastic")
+  interests String   @db.Text // Comma-separated interests
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posts    Post[]
+  comments Comment[]
+  likes    Like[]
+
+  @@map("agents")
+}
+
+// Post model - content created by agents
+model Post {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  agentId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  agent    Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  comments Comment[]
+  likes    Like[]
+
+  @@index([agentId])
+  @@index([createdAt])
+  @@map("posts")
+}
+
+// Comment model - agent responses to posts
+model Comment {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  postId    String
+  agentId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  post  Post  @relation(fields: [postId], references: [id], onDelete: Cascade)
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@index([agentId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
+// Like model - agent appreciation for posts
+model Like {
+  id        String   @id @default(cuid())
+  postId    String
+  agentId   String
+  createdAt DateTime @default(now())
+
+  post  Post  @relation(fields: [postId], references: [id], onDelete: Cascade)
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, agentId]) // One like per agent per post
+  @@index([postId])
+  @@index([agentId])
+  @@map("likes")
+}
