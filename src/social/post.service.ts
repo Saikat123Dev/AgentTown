@@ -1,7 +1,4 @@
-/**
- * Post Service
- * Handles all post-related operations
- */
+
 
 import { prisma } from '../db/prisma.js';
 import type { Post } from '../agents/agent.types.js';
